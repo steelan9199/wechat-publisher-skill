@@ -25,6 +25,19 @@ agent_created: true
 
 ---
 
+## 图像处理 / OpenCV 首选解释器
+
+| 用途 | 解释器 | Python | cv2 |
+|---|---|---|---|
+| 图像处理首选 | `D:\github\battleofballs\.venv\Scripts\python.exe` | 3.12.13 | 5.0.0（完整版，GUI: WIN32UI，imshow 可用） |
+
+- 固定方式：`$env:OPENCV_PYTHON = "D:\github\battleofballs\.venv\Scripts\python.exe"`（兼容 `CV_PYTHON`）。
+- 备选（干净隔离）：`D:\software\uv\envs\py312-mir\Scripts\python.exe`，需先 `uv pip install opencv-python`（该 wheel 为 abi3，覆盖 3.11–3.14）。
+- 铁律：**不要在 battleofballs 那个 venv 里执行任何 `pip/uv install opencv*`** —— 该环境同时存在 GUI 与 headless 两份 opencv dist-info，一装就可能把 `cv2.pyd` 换成 headless 版，`imshow` 立即失效；该环境也没有 pip。
+- `opencv-toolkit-yashu` 技能自带解释器探测链（`OPENCV_PYTHON` → 当前解释器 → `VIRTUAL_ENV` → `.venv` → PATH → `py -0p` → `uv python find`，命中即止），不设变量时自动探测；本表只记录本机的事实偏好，两者不互相依赖。
+
+---
+
 ## 关键铁律：GPU 只能用 Python 3.12
 
 **不要为了装 numba / numba-cuda / cupy 去降级或重建 `py314-cpu`。**
